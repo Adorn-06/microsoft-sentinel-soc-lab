@@ -1,0 +1,26 @@
+SecurityEvent
+| where EventID == 4720
+| project 
+    CreateTime = TimeGenerated,
+    Computer,
+    NewAccount = TargetUserName,
+    CreatedBy = SubjectUserName
+| join kind=inner (
+    SecurityEvent
+    | where EventID == 4732
+    | where TargetUserName =~ "Administrators"
+    | project
+        AddTime = TimeGenerated,
+        Computer,
+        AddedBy = SubjectUserName,
+        MemberSid
+) on Computer
+| where AddTime between (CreateTime .. CreateTime + 10m)
+| project
+    CreateTime,
+    AddTime,
+    Computer,
+    NewAccount,
+    CreatedBy,
+    AddedBy,
+    MemberSid
