@@ -1,0 +1,6 @@
+SecurityEvent
+| where TimeGenerated > ago(5m)
+| where EventID == 4625
+| where LogonType == 3
+| summarize FailedAttempts = count(), FirstSeen = min(TimeGenerated), LastSeen = max(TimeGenerated) by IpAddress, TargetUserName, Computer,WorkstationName
+| where FailedAttempts >= 5
