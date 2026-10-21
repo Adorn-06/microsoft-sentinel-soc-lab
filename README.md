@@ -104,7 +104,7 @@ The primary objectives of this lab were to:
 
 Detailed architecture:
 
-**[Architecture Diagram](Architecture/Microsoft Sentinel SOC Lab Architecture.png)**
+**[Architecture Diagram](Architecture/)**
 
 ---
 
