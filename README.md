@@ -139,7 +139,7 @@ The environment was configured through the following sequence:
 9. Developed KQL detection queries for the four monitoring scenarios.
 10. Created and tested separate scheduled analytics rules for the corresponding detection scenarios.
 
-**Architecture diagram:** [`architecture/sentinel-lab-architecture.png`](architecture/sentinel-lab-architecture.png)
+**Architecture diagram:** [`architecture/sentinel-lab-architecture.png`](Architecture/)
 
 ---
 
@@ -266,7 +266,6 @@ Windows Security Telemetry
 
 The scheduled analytics rules evaluate the configured query according to their schedule and settings. Detection results and alert or incident creation depend on the query results and the rule configuration.
 
-**Repository location:** See the `kql/` and `analytics-rules/` directories for the detection queries and corresponding rule documentation.
 
 ---
 
@@ -364,19 +363,17 @@ Example repository references:
 
 ### Scheduled Analytics Rule
 
-![Scheduled Analytics Rule](screenshots/analytics-rule.png)
+![Scheduled Analytics Rule](KQL/)
 
 ### Sentinel Workbook
 
 ![Sentinel Workbook](screenshots/workbook.png)
 
-Ensure the filenames match the screenshots committed to the repository. Remove any image references for files that do not exist.
 
 ---
 
 ## 📁 Repository Structure
 
-The repository can be organized as follows. Keep only the files and directories that actually exist in your GitHub repository.
 
 ```text
 microsoft-sentinel-soc-lab/
