@@ -104,7 +104,7 @@ The primary objectives of this lab were to:
 
 Detailed architecture:
 
-**[Architecture Diagram](architecture/sentinel-lab-architecture.png)**
+**[Architecture Diagram](Architecture/Microsoft Sentinel SOC Lab Architecture.png)**
 
 ---
 
@@ -128,9 +128,8 @@ The investigation focused on:
 
 KQL was used to filter and analyze the events.
 
-📄 [Failed Logon Detection](analytics-rules/failed-logon-rule.md)
 
-📄 [Failed Logon Investigation](investigations/failed-logon-investigation.md)
+📄 [Evidence](Screenshots)
 
 ---
 
@@ -149,9 +148,9 @@ The investigation focused on:
 
 The collected telemetry was queried using KQL to understand process execution within the monitored environment.
 
-📄 [Process Monitoring](analytics-rules/process-monitoring-rule.md)
+📄 [Evidence](Screenshots/)
 
-📄 [Process Investigation](investigations/process-investigation.md)
+
 
 ---
 
@@ -209,9 +208,8 @@ SOC Investigation
 
 The rules were designed around security events observed during the lab.
 
-📄 [Failed Logon Rule](analytics-rules/failed-logon-rule.md)
+📄 [Scheduled Analytical Rules](KQL/)
 
-📄 [Process Monitoring Rule](analytics-rules/process-monitoring-rule.md)
 
 ---
 
@@ -253,7 +251,7 @@ The workbook concepts included:
 * Security event trends
 * MITRE ATT&CK-related visibility
 
-📄 [Workbook Documentation](workbooks/workbook-documentation.md)
+📄 [Workbook](workbooks/workbook-documentation.md)
 
 ---
 
@@ -301,7 +299,7 @@ MITRE ATT&CK Technique
 ATT&CK Tactic
 ```
 
-📄 [MITRE ATT&CK Mapping](mitre-mapping/attack-mapping.md)
+
 
 ---
 
