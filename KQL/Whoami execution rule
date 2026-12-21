@@ -1,4 +1,0 @@
-SecurityEvent
-| where EventID == 4688
-| where NewProcessName endswith @"\whoami.exe"
-| project TimeGenerated, Computer, SubjectUserName, NewProcessName

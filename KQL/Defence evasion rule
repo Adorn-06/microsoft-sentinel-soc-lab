@@ -1,3 +1,0 @@
-SecurityEvent
-| where EventID == 1102
-| project TimeGenerated, Computer, SubjectUserName, Activity
