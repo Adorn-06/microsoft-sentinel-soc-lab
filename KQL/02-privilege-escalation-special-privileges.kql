@@ -1,0 +1,14 @@
+// Privileged logon activity (Event ID 4672)
+// Event ID 4672 records special privileges assigned to a new logon.
+// This is a hunting / analytic-rule starting point; validate expected admin activity
+// and correlate with account, host, logon type and change windows before alerting.
+let Lookback = 1h;
+SecurityEvent
+| where TimeGenerated >= ago(Lookback)
+| where EventID == 4672
+| extend AccountName = tostring(SubjectUserName),
+         Host = tostring(Computer),
+         PrivilegeDetails = tostring(PrivilegeList)
+| project TimeGenerated, Host, AccountName, SubjectDomainName,
+          SubjectLogonId, PrivilegeDetails, Activity
+| order by TimeGenerated desc

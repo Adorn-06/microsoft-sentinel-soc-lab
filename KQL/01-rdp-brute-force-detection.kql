@@ -1,0 +1,20 @@
+// RDP / Windows failed-logon burst detection (Event ID 4625)
+// Table and fields are based on the uploaded lab query evidence.
+// Tune Threshold and Window to the normal authentication pattern in your environment.
+let Lookback = 15m;
+let Threshold = 5;
+SecurityEvent
+| where TimeGenerated >= ago(Lookback)
+| where EventID == 4625
+| extend SourceIP = tostring(IpAddress),
+         TargetAccount = tostring(TargetUserName),
+         Host = tostring(Computer)
+| summarize FailedAttempts = count(),
+            FirstSeen = min(TimeGenerated),
+            LastSeen = max(TimeGenerated),
+            TargetAccounts = make_set(TargetAccount, 20),
+            Hosts = make_set(Host, 10)
+    by SourceIP, bin(TimeGenerated, 5m)
+| where FailedAttempts >= Threshold
+| project TimeGenerated, SourceIP, FailedAttempts, TargetAccounts, Hosts, FirstSeen, LastSeen
+| order by FailedAttempts desc

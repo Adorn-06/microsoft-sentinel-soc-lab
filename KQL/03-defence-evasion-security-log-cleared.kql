@@ -1,0 +1,9 @@
+// Windows Security audit log cleared (Event ID 1102)
+// The uploaded lab screenshot shows EventID == 1102 queried from SecurityEvent.
+SecurityEvent
+| where TimeGenerated >= ago(1d)
+| where EventID == 1102
+| extend Actor = tostring(SubjectUserName),
+         Host = tostring(Computer)
+| project TimeGenerated, Host, Actor, Activity, EventID
+| order by TimeGenerated desc

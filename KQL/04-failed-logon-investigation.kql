@@ -1,0 +1,13 @@
+// Investigation query: failed logons by account and source IP
+SecurityEvent
+| where TimeGenerated >= ago(24h)
+| where EventID == 4625
+| extend TargetAccount = tostring(TargetUserName),
+         SourceIP = tostring(IpAddress),
+         Host = tostring(Computer)
+| summarize Attempts = count(),
+            FirstSeen = min(TimeGenerated),
+            LastSeen = max(TimeGenerated),
+            Hosts = make_set(Host, 10)
+    by TargetAccount, SourceIP
+| order by Attempts desc

@@ -1,0 +1,5 @@
+// Workbook query: incident counts by severity
+// Run in the Sentinel workspace where the SecurityIncident table is available.
+SecurityIncident
+| summarize IncidentCount = count() by Severity
+| order by IncidentCount desc
